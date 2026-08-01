@@ -1,0 +1,219 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: Segoe UI, Arial, sans-serif;
+    background: #eef2f7;
+    padding: 40px;
+}
+
+.container {
+
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header {
+
+    background: white;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 30px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+}
+
+.logo {
+
+    width: 100px;
+}
+
+.header h1 {
+
+    color: #1E3A8A;
+}
+
+.header p {
+
+    color: #666;
+    margin-top: 10px;
+}
+
+.summary {
+
+    margin-top: 35px;
+
+    display: grid;
+
+    grid-template-columns:repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    padding: 30px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+}
+
+.card h2 {
+
+    font-size: 42px;
+}
+
+.total {
+
+    border-top: 8px solid #2563EB;
+}
+
+.passed {
+
+    border-top: 8px solid #16A34A;
+}
+
+.failed {
+
+    border-top: 8px solid #DC2626;
+}
+
+.skipped {
+
+    border-top: 8px solid #F59E0B;
+}
+
+.dashboard {
+
+    margin-top: 40px;
+
+    display: grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap: 30px;
+}
+
+.chart,
+.details {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+}
+
+.chart img {
+
+    width: 100%;
+}
+
+.details table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+.details td {
+
+    padding: 12px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.test-results {
+
+    margin-top: 40px;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+}
+
+.results-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+}
+
+.results-table th {
+
+    background: #1E3A8A;
+
+    color: white;
+
+    padding: 14px;
+
+    text-align: left;
+}
+
+.results-table td {
+
+    padding: 14px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.results-table tr:hover {
+
+    background: #f8fafc;
+}
+
+.status {
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+}
+
+.status.passed {
+
+    background: #DCFCE7;
+
+    color: #15803D;
+}
+
+.status.failed {
+
+    background: #FEE2E2;
+
+    color: #B91C1C;
+}
+
+.status.skipped {
+
+    background: #FEF3C7;
+
+    color: #B45309;
+}

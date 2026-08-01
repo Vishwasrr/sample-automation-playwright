@@ -1,0 +1,10 @@
+allure-pytest==2.15.0
+ddt==1.7.2
+Jinja2==3.1.6
+matplotlib==3.11.0
+playwright==1.61.0
+pytest==8.4.1
+pytest-html==4.1.1
+pytest-json-report==1.5.0
+reportlab==5.0.0
+softest==1.2.0.0

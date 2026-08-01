@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: automation-job
+spec:
+  ttlSecondsAfterFinished: 300
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: automation
+          image: vishautomationacr.azurecr.io/automation-framework:IMAGE_TAG
+          imagePullPolicy: Always
+          volumeMounts:
+            - name: reports
+              mountPath: /app/reports/build
+      volumes:
+        - name: reports
+          persistentVolumeClaim:
+            claimName: automation-reports-pvc

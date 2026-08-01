@@ -1,0 +1,51 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  ACR_NAME: "vishautomationacr"
+  IMAGE_NAME: "automation-framework"
+  IMAGE_TAG: "$CI_COMMIT_SHORT_SHA"
+
+build-image:
+  stage: build
+  tags:
+    - azure-runner
+
+  before_script:
+    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
+    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+    - az acr login --name "$ACR_NAME"
+
+  script:
+    - docker build -t $ACR_NAME.azurecr.io/$IMAGE_NAME:$IMAGE_TAG .
+    - docker push $ACR_NAME.azurecr.io/$IMAGE_NAME:$IMAGE_TAG
+
+deploy-job:
+  stage: deploy
+  tags:
+    - azure-runner
+
+  before_script:
+    - az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"
+    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+    - az aks get-credentials --resource-group aks-learning-rg --name my-first-aks --overwrite-existing
+
+  script:
+    # Replace IMAGE_TAG placeholder with current commit SHA
+    - sed "s/IMAGE_TAG/$IMAGE_TAG/g" kubernetes/automation-job.yaml > automation-job-final.yaml
+
+    # Ensure the PVC exists
+    - kubectl apply -f kubernetes/reports-pvc.yaml
+
+    # Delete old Job if it exists
+    - kubectl delete job automation-job --ignore-not-found=true
+
+    # Deploy a new Job
+    - kubectl apply -f automation-job-final.yaml
+
+    # Wait for completion
+    - kubectl wait --for=condition=complete job/automation-job --timeout=15m
+
+    # Print logs
+    - kubectl logs job/automation-job

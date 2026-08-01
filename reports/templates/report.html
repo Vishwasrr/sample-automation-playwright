@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <img src="../assets/logo.png" class="logo">
+
+            <div>
+                <h1>{{ title }}</h1>
+                <p>{{ project }}</p>
+            </div>
+
+        </div>
+
+        <div class="summary">
+
+            <div class="card total">
+                <h2>{{ summary.total }}</h2>
+                <p>Total</p>
+            </div>
+
+            <div class="card passed">
+                <h2>{{ summary.passed }}</h2>
+                <p>Passed</p>
+            </div>
+
+            <div class="card failed">
+                <h2>{{ summary.failed }}</h2>
+                <p>Failed</p>
+            </div>
+
+            <div class="card skipped">
+                <h2>{{ summary.skipped }}</h2>
+                <p>Skipped</p>
+            </div>
+
+        </div>
+        <div class="dashboard">
+
+            <div class="chart">
+                <h2>Execution Summary</h2>
+                <img src="assets/summary_chart.png" alt="Summary Chart">
+            </div>
+
+            <div class="details">
+                <h2>Execution Details</h2>
+
+                <table>
+
+                    <tr>
+                        <td>Project</td>
+                        <td>{{ project }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Tests</td>
+                        <td>{{ summary.total }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Passed</td>
+                        <td>{{ summary.passed }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Failed</td>
+                        <td>{{ summary.failed }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Skipped</td>
+                        <td>{{ summary.skipped }}</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+        <div class="test-results">
+
+            <h2>Test Results</h2>
+
+            <table class="results-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Test Case</th>
+                        <th>Status</th>
+                        <th>Duration (s)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for test in tests %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ test.name }}</td>
+
+                        <td>
+                            <span class="status {{ test.status.lower() }}">
+                                {{ test.status }}
+                            </span>
+                        </td>
+
+                        <td>{{ test.duration }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
